@@ -1,6 +1,6 @@
-import { BookSoldEvent } from "./BookSoldEvent";
-import { EmailService } from "./EmailService";
-import { EventBus } from "./EventBus";
+import { BookSoldEvent } from './BookSoldEvent';
+import { EmailService } from './EmailService';
+import { EventBus } from './EventBus';
 
 export class BookSoldSubscriber {
   constructor(
@@ -9,20 +9,17 @@ export class BookSoldSubscriber {
   ) {}
 
   subscribe(): void {
-    this.eventBus.subscribe(
-      "book.sold",
-      async (event) => {
-        if (!(event instanceof BookSoldEvent)) {
-          return;
-        }
+    this.eventBus.subscribe('book.sold', async (event) => {
+      if (!(event instanceof BookSoldEvent)) {
+        return;
+      }
 
-        await this.emailService.send({
-          to: event.data.sellerEmail,
-          subject: `Your book "${event.data.title}" has been sold`,
-          text:
-            `Your book "${event.data.title}" has been sold. ` +
-            `Buyer: ${event.data.buyerEmail}.`,
-          html: `
+      await this.emailService.send({
+        to: event.data.sellerEmail,
+        subject: `Your book "${event.data.title}" has been sold`,
+        text:
+          `Your book "${event.data.title}" has been sold. ` + `Buyer: ${event.data.buyerEmail}.`,
+        html: `
             <h1>Your book has been sold</h1>
             <p>
               Your book <strong>${event.data.title}</strong>
@@ -30,8 +27,7 @@ export class BookSoldSubscriber {
             </p>
             <p>Buyer: ${event.data.buyerEmail}</p>
           `,
-        });
-      },
-    );
+      });
+    });
   }
 }

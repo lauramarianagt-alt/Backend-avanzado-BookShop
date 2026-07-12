@@ -1,6 +1,6 @@
 export enum BookStatus {
-  PUBLISHED = "PUBLISHED",
-  SOLD = "SOLD",
+  PUBLISHED = 'PUBLISHED',
+  SOLD = 'SOLD',
 }
 
 export interface BookProps {

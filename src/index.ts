@@ -1,5 +1,5 @@
-import { app } from "./api";
-import "./infrastructure/shared/PriceReviewScheduler";
+import { app } from './api';
+import './infrastructure/shared/PriceReviewScheduler';
 
 const PORT = 3000;
 

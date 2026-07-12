@@ -1,13 +1,10 @@
-import request from "supertest";
+import request from 'supertest';
 
-import { app } from "../api";
-import { prisma } from "./test-utils/prisma-client";
-import { createBook } from "./test-utils/create-book";
-import {
-  createUser,
-  TEST_USER,
-} from "./test-utils/create-user";
-import { signinUser } from "./test-utils/signin-user";
+import { app } from '../api';
+import { prisma } from './test-utils/prisma-client';
+import { createBook } from './test-utils/create-book';
+import { createUser, TEST_USER } from './test-utils/create-user';
+import { signinUser } from './test-utils/signin-user';
 
 beforeEach(async () => {
   await prisma.book.deleteMany();
@@ -18,10 +15,10 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-describe("GET /me/books", () => {
-  const ENDPOINT = "/me/books";
+describe('GET /me/books', () => {
+  const ENDPOINT = '/me/books';
 
-  test("Given an authenticated user with books, their books are returned", async () => {
+  test('Given an authenticated user with books, their books are returned', async () => {
     await createUser();
     const accessToken = await signinUser();
 
@@ -32,18 +29,16 @@ describe("GET /me/books", () => {
     });
 
     await createBook({
-      title: "My First Book",
+      title: 'My First Book',
       ownerId: user.id,
     });
 
     await createBook({
-      title: "My Second Book",
+      title: 'My Second Book',
       ownerId: user.id,
     });
 
-    const response = await request(app)
-      .get(ENDPOINT)
-      .set("Authorization", `Bearer ${accessToken}`);
+    const response = await request(app).get(ENDPOINT).set('Authorization', `Bearer ${accessToken}`);
 
     expect(response.status).toBe(200);
 
@@ -52,11 +47,11 @@ describe("GET /me/books", () => {
     expect(response.body.books).toEqual(
       expect.arrayContaining([
         expect.objectContaining({
-          title: "My First Book",
+          title: 'My First Book',
           ownerId: user.id,
         }),
         expect.objectContaining({
-          title: "My Second Book",
+          title: 'My Second Book',
           ownerId: user.id,
         }),
       ]),
@@ -75,25 +70,23 @@ describe("GET /me/books", () => {
 
     const otherUser = await prisma.user.create({
       data: {
-        name: "Other User",
-        email: "other-user@test.com",
-        password: "hashed-test-password",
+        name: 'Other User',
+        email: 'other-user@test.com',
+        password: 'hashed-test-password',
       },
     });
 
     await createBook({
-      title: "My Book",
+      title: 'My Book',
       ownerId: authenticatedUser.id,
     });
 
     await createBook({
-      title: "Another User Book",
+      title: 'Another User Book',
       ownerId: otherUser.id,
     });
 
-    const response = await request(app)
-      .get(ENDPOINT)
-      .set("Authorization", `Bearer ${accessToken}`);
+    const response = await request(app).get(ENDPOINT).set('Authorization', `Bearer ${accessToken}`);
 
     expect(response.status).toBe(200);
 
@@ -101,48 +94,41 @@ describe("GET /me/books", () => {
 
     expect(response.body.books[0]).toEqual(
       expect.objectContaining({
-        title: "My Book",
+        title: 'My Book',
         ownerId: authenticatedUser.id,
       }),
     );
 
     expect(
-      response.body.books.some(
-        (book: { title: string }) =>
-          book.title === "Another User Book",
-      ),
+      response.body.books.some((book: { title: string }) => book.title === 'Another User Book'),
     ).toBe(false);
   });
 
-  test("Given an authenticated user without books, an empty array is returned", async () => {
+  test('Given an authenticated user without books, an empty array is returned', async () => {
     await createUser();
     const accessToken = await signinUser();
 
-    const response = await request(app)
-      .get(ENDPOINT)
-      .set("Authorization", `Bearer ${accessToken}`);
+    const response = await request(app).get(ENDPOINT).set('Authorization', `Bearer ${accessToken}`);
 
     expect(response.status).toBe(200);
     expect(response.body.books).toEqual([]);
   });
 
-  test("Given no authentication token, the request is rejected", async () => {
+  test('Given no authentication token, the request is rejected', async () => {
     const response = await request(app).get(ENDPOINT);
 
     expect(response.status).toBe(401);
     expect(response.body).toEqual({
-      message: "Authentication token is required",
+      message: 'Authentication token is required',
     });
   });
 
-  test("Given an invalid authentication token, the request is rejected", async () => {
-    const response = await request(app)
-      .get(ENDPOINT)
-      .set("Authorization", "Bearer invalid-token");
+  test('Given an invalid authentication token, the request is rejected', async () => {
+    const response = await request(app).get(ENDPOINT).set('Authorization', 'Bearer invalid-token');
 
     expect(response.status).toBe(401);
     expect(response.body).toEqual({
-      message: "Invalid or expired authentication token",
+      message: 'Invalid or expired authentication token',
     });
   });
 });

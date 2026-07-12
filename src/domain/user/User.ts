@@ -14,7 +14,6 @@ export class User {
   readonly password: string;
   readonly createdAt: Date;
   readonly updatedAt: Date;
-  
 
   constructor(props: UserProps) {
     this.id = props.id;

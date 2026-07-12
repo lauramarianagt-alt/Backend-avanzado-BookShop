@@ -1,4 +1,4 @@
-import { DomainEvent } from "./DomainEvent";
+import { DomainEvent } from './DomainEvent';
 
 export interface BookSoldEventData {
   bookId: number;
@@ -8,11 +8,9 @@ export interface BookSoldEventData {
 }
 
 export class BookSoldEvent extends DomainEvent {
-  readonly name = "book.sold";
+  readonly name = 'book.sold';
 
-  constructor(
-    public readonly data: BookSoldEventData,
-  ) {
+  constructor(public readonly data: BookSoldEventData) {
     super();
   }
 }

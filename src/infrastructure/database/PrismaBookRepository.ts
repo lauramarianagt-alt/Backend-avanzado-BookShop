@@ -1,12 +1,6 @@
-import {
-  Book as PrismaBook,
-  PrismaClient,
-} from "@prisma/client";
+import { Book as PrismaBook, PrismaClient } from '@prisma/client';
 
-import {
-  Book,
-  BookStatus,
-} from "../../domain/book/Book";
+import { Book, BookStatus } from '../../domain/book/Book';
 
 import {
   BookRepository,
@@ -15,7 +9,7 @@ import {
   FindBooksRepositoryOutput,
   UpdateBookInput,
   BuyBookRepositoryInput,
-} from "../../domain/book/repositories/BookRepository";
+} from '../../domain/book/repositories/BookRepository';
 
 const prisma = new PrismaClient();
 
@@ -27,10 +21,7 @@ export class PrismaBookRepository implements BookRepository {
       description: book.description,
       price: book.price,
       author: book.author,
-      status:
-        book.status === "PUBLISHED"
-          ? BookStatus.PUBLISHED
-          : BookStatus.SOLD,
+      status: book.status === 'PUBLISHED' ? BookStatus.PUBLISHED : BookStatus.SOLD,
       ownerId: book.ownerId,
       soldAt: book.soldAt,
       createdAt: book.createdAt,
@@ -38,9 +29,7 @@ export class PrismaBookRepository implements BookRepository {
     });
   }
 
-  async create(
-    input: CreateBookRepositoryInput,
-  ): Promise<Book> {
+  async create(input: CreateBookRepositoryInput): Promise<Book> {
     const book = await prisma.book.create({
       data: {
         title: input.title,
@@ -56,9 +45,7 @@ export class PrismaBookRepository implements BookRepository {
     return this.toDomain(book);
   }
 
-  async findMany(
-    input: FindBooksRepositoryInput,
-  ): Promise<FindBooksRepositoryOutput> {
+  async findMany(input: FindBooksRepositoryInput): Promise<FindBooksRepositoryOutput> {
     const skip = (input.page - 1) * input.limit;
 
     const where = {
@@ -69,27 +56,27 @@ export class PrismaBookRepository implements BookRepository {
               {
                 title: {
                   contains: input.search,
-                  mode: "insensitive" as const,
+                  mode: 'insensitive' as const,
                 },
               },
               {
                 author: {
                   contains: input.search,
-                  mode: "insensitive" as const,
+                  mode: 'insensitive' as const,
                 },
               },
             ],
           }
         : {}),
     };
-  
+
     const [prismaBooks, total] = await prisma.$transaction([
       prisma.book.findMany({
         where,
         skip,
         take: input.limit,
         orderBy: {
-          createdAt: "desc",
+          createdAt: 'desc',
         },
       }),
       prisma.book.count({
@@ -104,17 +91,17 @@ export class PrismaBookRepository implements BookRepository {
   }
 
   async findByOwnerId(ownerId: number): Promise<Book[]> {
-      const books = await prisma.book.findMany({
-        where: {
-          ownerId,
-        },
-        orderBy: {
-          createdAt: "desc",
-        },
-      });
-      
-      return books.map((book) => this.toDomain(book));
-    }
+    const books = await prisma.book.findMany({
+      where: {
+        ownerId,
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+
+    return books.map((book) => this.toDomain(book));
+  }
 
   async findById(id: number): Promise<Book | null> {
     const book = await prisma.book.findUnique({
@@ -127,43 +114,31 @@ export class PrismaBookRepository implements BookRepository {
   }
 
   async findPublishedOlderThan(date: Date): Promise<Book[]> {
-  const books = await prisma.book.findMany({
-    where: {
-      status: "PUBLISHED",
-      createdAt: {
-        lt: date,
+    const books = await prisma.book.findMany({
+      where: {
+        status: 'PUBLISHED',
+        createdAt: {
+          lt: date,
+        },
       },
-    },
-    orderBy: {
-      createdAt: "asc",
-    },
-  });
+      orderBy: {
+        createdAt: 'asc',
+      },
+    });
 
-  return books.map((book) => this.toDomain(book));
+    return books.map((book) => this.toDomain(book));
+  }
 
-}
-
-  async update(
-    id: number,
-    input: UpdateBookInput,
-  ): Promise<Book> {
+  async update(id: number, input: UpdateBookInput): Promise<Book> {
     const book = await prisma.book.update({
       where: {
         id,
       },
       data: {
-        ...(input.title !== undefined
-          ? { title: input.title }
-          : {}),
-        ...(input.description !== undefined
-          ? { description: input.description }
-          : {}),
-        ...(input.price !== undefined
-          ? { price: input.price }
-          : {}),
-        ...(input.author !== undefined
-          ? { author: input.author }
-          : {}),
+        ...(input.title !== undefined ? { title: input.title } : {}),
+        ...(input.description !== undefined ? { description: input.description } : {}),
+        ...(input.price !== undefined ? { price: input.price } : {}),
+        ...(input.author !== undefined ? { author: input.author } : {}),
       },
     });
 
@@ -178,19 +153,17 @@ export class PrismaBookRepository implements BookRepository {
     });
   }
 
-  async buy(
-  input: BuyBookRepositoryInput,
-): Promise<Book> {
-  const book = await prisma.book.update({
-    where: {
-      id: input.id,
-    },
-    data: {
-      status: "SOLD",
-      soldAt: input.soldAt,
-    },
-  });
+  async buy(input: BuyBookRepositoryInput): Promise<Book> {
+    const book = await prisma.book.update({
+      where: {
+        id: input.id,
+      },
+      data: {
+        status: 'SOLD',
+        soldAt: input.soldAt,
+      },
+    });
 
-  return this.toDomain(book);
-}
+    return this.toDomain(book);
+  }
 }

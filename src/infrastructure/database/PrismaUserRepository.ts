@@ -1,10 +1,7 @@
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from '@prisma/client';
 
-import { User } from "../../domain/user/User";
-import {
-  CreateUserInput,
-  UserRepository,
-} from "../../domain/user/repositories/UserRepository";
+import { User } from '../../domain/user/User';
+import { CreateUserInput, UserRepository } from '../../domain/user/repositories/UserRepository';
 
 const prisma = new PrismaClient();
 
@@ -20,20 +17,20 @@ export class PrismaUserRepository implements UserRepository {
 
     return new User(user);
   }
-  
+
   async findByEmail(email: string): Promise<User | null> {
-  const user = await prisma.user.findUnique({
-    where: {
-      email,
-    },
-  });
+    const user = await prisma.user.findUnique({
+      where: {
+        email,
+      },
+    });
 
-  if (!user) {
-    return null;
+    if (!user) {
+      return null;
+    }
+
+    return new User(user);
   }
-
-  return new User(user);
-}
 
   async findById(id: number): Promise<User | null> {
     const user = await prisma.user.findUnique({

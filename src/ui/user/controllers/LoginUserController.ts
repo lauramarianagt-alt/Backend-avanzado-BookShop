@@ -1,7 +1,7 @@
-import { Request, Response } from "express";
+import { Request, Response } from 'express';
 
-import { PrismaUserRepository } from "../../../infrastructure/database/PrismaUserRepository";
-import { LoginUserUseCase } from "../../../domain/user/use-cases/LoginUserUseCase";
+import { PrismaUserRepository } from '../../../infrastructure/database/PrismaUserRepository';
+import { LoginUserUseCase } from '../../../domain/user/use-cases/LoginUserUseCase';
 
 export class LoginUserController {
   async handle(req: Request, res: Response): Promise<Response> {
@@ -10,7 +10,7 @@ export class LoginUserController {
 
       if (!email || !password) {
         return res.status(400).json({
-          message: "Email and password are required",
+          message: 'Email and password are required',
         });
       }
 
@@ -24,10 +24,9 @@ export class LoginUserController {
 
       return res.status(200).json(result);
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Unexpected error";
+      const message = error instanceof Error ? error.message : 'Unexpected error';
 
-      if (message === "Invalid email or password") {
+      if (message === 'Invalid email or password') {
         return res.status(401).json({ message });
       }
 

@@ -1,15 +1,14 @@
-import { Request, Response } from "express";
+import { Request, Response } from 'express';
 
-import { PrismaBookRepository } from "../../../infrastructure/database/PrismaBookRepository";
-import { FindMyBooksUseCase } from "../../../domain/book/use-cases/FindMyBooksUseCase";
-
+import { PrismaBookRepository } from '../../../infrastructure/database/PrismaBookRepository';
+import { FindMyBooksUseCase } from '../../../domain/book/use-cases/FindMyBooksUseCase';
 
 export class FindMyBooksController {
   async handle(req: Request, res: Response): Promise<Response> {
     try {
       if (!req.user) {
         return res.status(401).json({
-          message: "Authentication is required",
+          message: 'Authentication is required',
         });
       }
 
@@ -24,8 +23,7 @@ export class FindMyBooksController {
         books,
       });
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Unexpected error";
+      const message = error instanceof Error ? error.message : 'Unexpected error';
 
       return res.status(400).json({ message });
     }

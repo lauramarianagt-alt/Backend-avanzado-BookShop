@@ -1,14 +1,11 @@
-import request from "supertest";
-import { BookStatus } from "@prisma/client";
+import request from 'supertest';
+import { BookStatus } from '@prisma/client';
 
-import { app } from "../api";
-import { prisma } from "./test-utils/prisma-client";
-import { createBook } from "./test-utils/create-book";
-import {
-  createUser,
-  TEST_USER,
-} from "./test-utils/create-user";
-import { signinUser } from "./test-utils/signin-user";
+import { app } from '../api';
+import { prisma } from './test-utils/prisma-client';
+import { createBook } from './test-utils/create-book';
+import { createUser, TEST_USER } from './test-utils/create-user';
+import { signinUser } from './test-utils/signin-user';
 
 beforeEach(async () => {
   await prisma.book.deleteMany();
@@ -19,8 +16,8 @@ afterAll(async () => {
   await prisma.$disconnect();
 });
 
-describe("POST /books/:id/buy", () => {
-  test("Given a published book and an authenticated buyer, the book is purchased", async () => {
+describe('POST /books/:id/buy', () => {
+  test('Given a published book and an authenticated buyer, the book is purchased', async () => {
     await createUser();
     const accessToken = await signinUser();
 
@@ -28,7 +25,7 @@ describe("POST /books/:id/buy", () => {
 
     const response = await request(app)
       .post(`/books/${book.id}/buy`)
-      .set("Authorization", `Bearer ${accessToken}`);
+      .set('Authorization', `Bearer ${accessToken}`);
 
     expect(response.status).toBe(200);
 
@@ -53,16 +50,14 @@ describe("POST /books/:id/buy", () => {
     expect(purchasedBook?.soldAt).not.toBeNull();
   });
 
-  test("Given no authentication token, the request is rejected", async () => {
+  test('Given no authentication token, the request is rejected', async () => {
     const book = await createBook();
 
-    const response = await request(app).post(
-      `/books/${book.id}/buy`,
-    );
+    const response = await request(app).post(`/books/${book.id}/buy`);
 
     expect(response.status).toBe(401);
     expect(response.body).toEqual({
-      message: "Authentication token is required",
+      message: 'Authentication token is required',
     });
 
     const unchangedBook = await prisma.book.findUnique({
@@ -71,41 +66,39 @@ describe("POST /books/:id/buy", () => {
       },
     });
 
-    expect(unchangedBook?.status).toBe(
-      BookStatus.PUBLISHED,
-    );
+    expect(unchangedBook?.status).toBe(BookStatus.PUBLISHED);
     expect(unchangedBook?.soldAt).toBeNull();
   });
 
-  test("Given an invalid book id, the request is rejected", async () => {
+  test('Given an invalid book id, the request is rejected', async () => {
     await createUser();
     const accessToken = await signinUser();
 
     const response = await request(app)
-      .post("/books/not-a-number/buy")
-      .set("Authorization", `Bearer ${accessToken}`);
+      .post('/books/not-a-number/buy')
+      .set('Authorization', `Bearer ${accessToken}`);
 
     expect(response.status).toBe(400);
     expect(response.body).toEqual({
-      message: "Invalid book id",
+      message: 'Invalid book id',
     });
   });
 
-  test("Given a nonexistent book, the request is rejected", async () => {
+  test('Given a nonexistent book, the request is rejected', async () => {
     await createUser();
     const accessToken = await signinUser();
 
     const response = await request(app)
-      .post("/books/999999/buy")
-      .set("Authorization", `Bearer ${accessToken}`);
+      .post('/books/999999/buy')
+      .set('Authorization', `Bearer ${accessToken}`);
 
     expect(response.status).toBe(400);
     expect(response.body).toEqual({
-      message: "Book not found",
+      message: 'Book not found',
     });
   });
 
-  test("Given an already sold book, the request is rejected", async () => {
+  test('Given an already sold book, the request is rejected', async () => {
     await createUser();
     const accessToken = await signinUser();
 
@@ -118,11 +111,11 @@ describe("POST /books/:id/buy", () => {
 
     const response = await request(app)
       .post(`/books/${book.id}/buy`)
-      .set("Authorization", `Bearer ${accessToken}`);
+      .set('Authorization', `Bearer ${accessToken}`);
 
     expect(response.status).toBe(400);
     expect(response.body).toEqual({
-      message: "Book has already been sold",
+      message: 'Book has already been sold',
     });
 
     const unchangedBook = await prisma.book.findUnique({
@@ -135,7 +128,7 @@ describe("POST /books/:id/buy", () => {
     expect(unchangedBook?.soldAt).toEqual(soldAt);
   });
 
-  test("Given a user attempts to buy their own book, the request is rejected", async () => {
+  test('Given a user attempts to buy their own book, the request is rejected', async () => {
     await createUser();
     const accessToken = await signinUser();
 
@@ -151,11 +144,11 @@ describe("POST /books/:id/buy", () => {
 
     const response = await request(app)
       .post(`/books/${book.id}/buy`)
-      .set("Authorization", `Bearer ${accessToken}`);
+      .set('Authorization', `Bearer ${accessToken}`);
 
     expect(response.status).toBe(400);
     expect(response.body).toEqual({
-      message: "You cannot buy your own book",
+      message: 'You cannot buy your own book',
     });
 
     const unchangedBook = await prisma.book.findUnique({
@@ -164,9 +157,7 @@ describe("POST /books/:id/buy", () => {
       },
     });
 
-    expect(unchangedBook?.status).toBe(
-      BookStatus.PUBLISHED,
-    );
+    expect(unchangedBook?.status).toBe(BookStatus.PUBLISHED);
     expect(unchangedBook?.soldAt).toBeNull();
   });
 });

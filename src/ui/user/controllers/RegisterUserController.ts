@@ -1,9 +1,8 @@
-import { Request, Response } from "express";
-import bcrypt from "bcrypt";
+import { Request, Response } from 'express';
+import bcrypt from 'bcrypt';
 
-import { CreateUserUseCase } from "../../../domain/user/use-cases/CreateUserUseCase";
-import { PrismaUserRepository } from "../../../infrastructure/database/PrismaUserRepository";
-
+import { CreateUserUseCase } from '../../../domain/user/use-cases/CreateUserUseCase';
+import { PrismaUserRepository } from '../../../infrastructure/database/PrismaUserRepository';
 
 export class RegisterUserController {
   async handle(req: Request, res: Response): Promise<Response> {

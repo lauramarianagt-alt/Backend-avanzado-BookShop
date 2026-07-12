@@ -1,14 +1,9 @@
-import { DomainEvent } from "./DomainEvent";
+import { DomainEvent } from './DomainEvent';
 
-export type EventHandler = (
-  event: DomainEvent,
-) => Promise<void>;
+export type EventHandler = (event: DomainEvent) => Promise<void>;
 
 export interface EventBus {
   publish(event: DomainEvent): Promise<void>;
 
-  subscribe(
-    eventName: string,
-    handler: EventHandler,
-  ): void;
+  subscribe(eventName: string, handler: EventHandler): void;
 }

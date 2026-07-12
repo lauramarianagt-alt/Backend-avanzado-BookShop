@@ -1,4 +1,4 @@
-import { Book, BookStatus } from "../Book";
+import { Book, BookStatus } from '../Book';
 
 export interface CreateBookInput {
   title: string;
@@ -38,9 +38,7 @@ export interface UpdateBookInput {
 export interface BookRepository {
   create(input: CreateBookRepositoryInput): Promise<Book>;
 
-  findMany(
-    input: FindBooksRepositoryInput,
-  ): Promise<FindBooksRepositoryOutput>;
+  findMany(input: FindBooksRepositoryInput): Promise<FindBooksRepositoryOutput>;
 
   findById(id: number): Promise<Book | null>;
 
@@ -48,10 +46,7 @@ export interface BookRepository {
 
   findPublishedOlderThan(date: Date): Promise<Book[]>;
 
-  update(
-    id: number,
-    input: UpdateBookInput,
-  ): Promise<Book>;
+  update(id: number, input: UpdateBookInput): Promise<Book>;
 
   delete(id: number): Promise<void>;
 

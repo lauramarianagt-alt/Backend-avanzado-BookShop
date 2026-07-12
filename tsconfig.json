@@ -13,8 +13,8 @@
     "skipLibCheck": true,
     "types": ["node", "jest"]
   },
-  "exclude": ["node_modules", "generated", "prisma"],
-  "include": ["src/**/*.ts"]
+  "exclude": ["node_modules", "generated", "prisma", "dist"],
+  "include": ["src/**/*.ts", "src/**/*.d.ts"]
 }
 
 

@@ -1,8 +1,5 @@
-import { Book } from "../Book";
-import {
-  BookRepository,
-  UpdateBookInput,
-} from "../repositories/BookRepository";
+import { Book } from '../Book';
+import { BookRepository, UpdateBookInput } from '../repositories/BookRepository';
 
 export interface UpdateBookUseCaseInput extends UpdateBookInput {
   id: number;
@@ -10,38 +7,24 @@ export interface UpdateBookUseCaseInput extends UpdateBookInput {
 }
 
 export class UpdateBookUseCase {
-  constructor(
-    private readonly repository: BookRepository,
-  ) {}
+  constructor(private readonly repository: BookRepository) {}
 
-  async execute(
-    input: UpdateBookUseCaseInput,
-  ): Promise<Book> {
+  async execute(input: UpdateBookUseCaseInput): Promise<Book> {
     const book = await this.repository.findById(input.id);
 
     if (!book) {
-      throw new Error("Book not found");
+      throw new Error('Book not found');
     }
 
     if (book.ownerId !== input.userId) {
-      throw new Error(
-        "You are not allowed to edit this book",
-      );
+      throw new Error('You are not allowed to edit this book');
     }
 
     return this.repository.update(input.id, {
-      ...(input.title !== undefined
-        ? { title: input.title }
-        : {}),
-      ...(input.description !== undefined
-        ? { description: input.description }
-        : {}),
-      ...(input.price !== undefined
-        ? { price: input.price }
-        : {}),
-      ...(input.author !== undefined
-        ? { author: input.author }
-        : {}),
+      ...(input.title !== undefined ? { title: input.title } : {}),
+      ...(input.description !== undefined ? { description: input.description } : {}),
+      ...(input.price !== undefined ? { price: input.price } : {}),
+      ...(input.author !== undefined ? { author: input.author } : {}),
     });
   }
 }

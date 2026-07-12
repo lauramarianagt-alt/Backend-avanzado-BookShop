@@ -1,8 +1,5 @@
-import { Book, BookStatus } from "../Book";
-import {
-  BookRepository,
-  FindBooksInput,
-} from "../repositories/BookRepository";
+import { Book, BookStatus } from '../Book';
+import { BookRepository, FindBooksInput } from '../repositories/BookRepository';
 
 interface FindBooksOutput {
   books: Book[];
@@ -19,15 +16,11 @@ export class FindBooksUseCase {
 
   async execute(input: FindBooksInput): Promise<FindBooksOutput> {
     if (!Number.isInteger(input.page) || input.page < 1) {
-      throw new Error("Page must be a positive integer");
+      throw new Error('Page must be a positive integer');
     }
 
-    if (
-      !Number.isInteger(input.limit) ||
-      input.limit < 1 ||
-      input.limit > 100
-    ) {
-      throw new Error("Limit must be an integer between 1 and 100");
+    if (!Number.isInteger(input.limit) || input.limit < 1 || input.limit > 100) {
+      throw new Error('Limit must be an integer between 1 and 100');
     }
 
     const search = input.search?.trim() || undefined;

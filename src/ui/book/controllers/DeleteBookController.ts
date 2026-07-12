@@ -1,15 +1,14 @@
-import { Request, Response } from "express";
+import { Request, Response } from 'express';
 
-import { PrismaBookRepository } from "../../../infrastructure/database/PrismaBookRepository";
-import { DeleteBookUseCase } from "../../../domain/book/use-cases/DeleteBookUseCase";
-
+import { PrismaBookRepository } from '../../../infrastructure/database/PrismaBookRepository';
+import { DeleteBookUseCase } from '../../../domain/book/use-cases/DeleteBookUseCase';
 
 export class DeleteBookController {
   async handle(req: Request, res: Response): Promise<Response> {
     try {
       if (!req.user) {
         return res.status(401).json({
-          message: "Authentication is required",
+          message: 'Authentication is required',
         });
       }
 
@@ -17,7 +16,7 @@ export class DeleteBookController {
 
       if (!Number.isInteger(id) || id <= 0) {
         return res.status(400).json({
-          message: "Invalid book id",
+          message: 'Invalid book id',
         });
       }
 
@@ -31,8 +30,7 @@ export class DeleteBookController {
 
       return res.status(204).send();
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Unexpected error";
+      const message = error instanceof Error ? error.message : 'Unexpected error';
 
       return res.status(400).json({ message });
     }

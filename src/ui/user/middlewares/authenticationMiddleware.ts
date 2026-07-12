@@ -1,5 +1,5 @@
-import { NextFunction, Request, Response } from "express";
-import jwt from "jsonwebtoken";
+import { NextFunction, Request, Response } from 'express';
+import jwt from 'jsonwebtoken';
 
 interface AuthenticationPayload {
   userId: number;
@@ -15,15 +15,15 @@ export function authenticationMiddleware(
 
   if (!authorizationHeader) {
     return res.status(401).json({
-      message: "Authentication token is required",
+      message: 'Authentication token is required',
     });
   }
 
-  const [type, token] = authorizationHeader.split(" ");
+  const [type, token] = authorizationHeader.split(' ');
 
-  if (type !== "Bearer" || !token) {
+  if (type !== 'Bearer' || !token) {
     return res.status(401).json({
-      message: "Invalid authentication token",
+      message: 'Invalid authentication token',
     });
   }
 
@@ -31,22 +31,16 @@ export function authenticationMiddleware(
 
   if (!jwtSecret) {
     return res.status(500).json({
-      message: "JWT_SECRET is not configured",
+      message: 'JWT_SECRET is not configured',
     });
   }
 
   try {
-    const payload = jwt.verify(
-      token,
-      jwtSecret,
-    ) as AuthenticationPayload;
+    const payload = jwt.verify(token, jwtSecret) as AuthenticationPayload;
 
-    if (
-      typeof payload.userId !== "number" ||
-      typeof payload.email !== "string"
-    ) {
+    if (typeof payload.userId !== 'number' || typeof payload.email !== 'string') {
       return res.status(401).json({
-        message: "Invalid authentication token",
+        message: 'Invalid authentication token',
       });
     }
 
@@ -58,7 +52,7 @@ export function authenticationMiddleware(
     next();
   } catch {
     return res.status(401).json({
-      message: "Invalid or expired authentication token",
+      message: 'Invalid or expired authentication token',
     });
   }
 }

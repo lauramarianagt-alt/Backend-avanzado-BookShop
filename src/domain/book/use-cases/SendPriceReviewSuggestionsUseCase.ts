@@ -1,6 +1,6 @@
-import { BookRepository } from "../repositories/BookRepository";
-import { UserRepository } from "../../user/repositories/UserRepository";
-import { EmailService } from "../../shared/EmailService";
+import { BookRepository } from '../repositories/BookRepository';
+import { UserRepository } from '../../user/repositories/UserRepository';
+import { EmailService } from '../../shared/EmailService';
 
 export class SendPriceReviewSuggestionsUseCase {
   constructor(
@@ -12,19 +12,12 @@ export class SendPriceReviewSuggestionsUseCase {
   async execute(): Promise<void> {
     const sevenDaysAgo = new Date();
 
-    sevenDaysAgo.setDate(
-      sevenDaysAgo.getDate() - 7,
-    );
+    sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
 
-    const books =
-      await this.bookRepository.findPublishedOlderThan(
-        sevenDaysAgo,
-      );
+    const books = await this.bookRepository.findPublishedOlderThan(sevenDaysAgo);
 
     for (const book of books) {
-      const owner = await this.userRepository.findById(
-        book.ownerId,
-      );
+      const owner = await this.userRepository.findById(book.ownerId);
 
       if (!owner) {
         continue;
@@ -35,7 +28,7 @@ export class SendPriceReviewSuggestionsUseCase {
         subject: `Review the price of "${book.title}"`,
         text:
           `Your book "${book.title}" has been published ` +
-          "for more than 7 days. Consider reviewing or lowering its price.",
+          'for more than 7 days. Consider reviewing or lowering its price.',
         html: `
           <h1>Price review suggestion</h1>
           <p>

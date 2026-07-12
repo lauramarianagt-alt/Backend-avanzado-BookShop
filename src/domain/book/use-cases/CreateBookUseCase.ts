@@ -1,8 +1,5 @@
-import { Book, BookStatus } from "../Book";
-import {
-  BookRepository,
-  CreateBookInput,
-} from "../repositories/BookRepository";
+import { Book, BookStatus } from '../Book';
+import { BookRepository, CreateBookInput } from '../repositories/BookRepository';
 
 export class CreateBookUseCase {
   constructor(private readonly bookRepository: BookRepository) {}
@@ -13,19 +10,19 @@ export class CreateBookUseCase {
     const author = input.author.trim();
 
     if (!title) {
-      throw new Error("Book title is required");
+      throw new Error('Book title is required');
     }
 
     if (!description) {
-      throw new Error("Book description is required");
+      throw new Error('Book description is required');
     }
 
     if (!author) {
-      throw new Error("Book author is required");
+      throw new Error('Book author is required');
     }
 
     if (!Number.isFinite(input.price) || input.price <= 0) {
-      throw new Error("Book price must be greater than zero");
+      throw new Error('Book price must be greater than zero');
     }
 
     return this.bookRepository.create({

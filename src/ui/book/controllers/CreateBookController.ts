@@ -1,8 +1,7 @@
-import { Request, Response } from "express";
+import { Request, Response } from 'express';
 
-import { PrismaBookRepository } from "../../../infrastructure/database/PrismaBookRepository";
-import { CreateBookUseCase } from "../../../domain/book/use-cases/CreateBookUseCase";
-
+import { PrismaBookRepository } from '../../../infrastructure/database/PrismaBookRepository';
+import { CreateBookUseCase } from '../../../domain/book/use-cases/CreateBookUseCase';
 
 export class CreateBookController {
   async handle(req: Request, res: Response): Promise<Response> {
@@ -24,8 +23,7 @@ export class CreateBookController {
 
       return res.status(201).json(book);
     } catch (error) {
-      const message =
-        error instanceof Error ? error.message : "Unexpected error";
+      const message = error instanceof Error ? error.message : 'Unexpected error';
 
       return res.status(400).json({ message });
     }
