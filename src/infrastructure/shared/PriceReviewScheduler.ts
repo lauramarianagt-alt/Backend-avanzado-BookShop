@@ -15,8 +15,12 @@ const useCase = new SendPriceReviewSuggestionsUseCase(
   emailService,
 );
 
-cron.schedule("* * * * *", async () => {
+cron.schedule("0 9 * * 1", async () => {
   console.log("Running weekly price review scheduler...");
 
-  await useCase.execute();
+  try {
+    await useCase.execute();
+  } catch (error) {
+    console.error("Price review scheduler failed:", error);
+  }
 });
