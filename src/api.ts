@@ -2,7 +2,7 @@ import express from "express";
 import cors from "cors";
 
 import "./infrastructure/shared/Container";
-import "./infrastructure/shared/PriceReviewScheduler";
+//import "./infrastructure/shared/PriceReviewScheduler";
 import { bookRoutes } from "./ui/book/routes/bookRoutes";
 import { userRoutes } from "./ui/user/routes/userRoutes";
 import { meRoutes } from "./ui/book/routes/meRoutes";

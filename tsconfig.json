@@ -2,7 +2,6 @@
   "compilerOptions": {
     "module": "nodenext",
     "target": "esnext",
-    "types": ["node"],
     "sourceMap": true,
     "declaration": true,
     "declarationMap": true,
@@ -11,9 +10,11 @@
     "strict": true,
     "verbatimModuleSyntax": false,
     "isolatedModules": true,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "types": ["node", "jest"]
   },
-  "exclude": ["node_modules", "generated", "prisma"]
+  "exclude": ["node_modules", "generated", "prisma"],
+  "include": ["src/**/*.ts"]
 }
 
 
