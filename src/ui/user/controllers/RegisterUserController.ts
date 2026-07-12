@@ -2,7 +2,7 @@ import { Request, Response } from "express";
 import bcrypt from "bcrypt";
 
 import { CreateUserUseCase } from "../../../domain/user/use-cases/CreateUserUseCase";
-import { PrismaUserRepository } from "../../../infraestructure/database/PrismaUserRepository";
+import { PrismaUserRepository } from "../../../infrastructure/database/PrismaUserRepository";
 
 
 export class RegisterUserController {

@@ -1,5 +1,8 @@
 import { Book, BookStatus } from "../Book";
 import { BookRepository } from "../repositories/BookRepository";
+import { BookSoldEvent } from "../../shared/BookSoldEvent";
+import { EventBus } from "../../shared/EventBus";
+import { UserRepository } from "../../user/repositories/UserRepository";
 
 export interface BuyBookUseCaseInput {
   bookId: number;
@@ -9,11 +12,11 @@ export interface BuyBookUseCaseInput {
 export class BuyBookUseCase {
   constructor(
     private readonly repository: BookRepository,
+    private readonly userRepository: UserRepository,
+    private readonly eventBus: EventBus,
   ) {}
 
-  async execute(
-    input: BuyBookUseCaseInput,
-  ): Promise<Book> {
+  async execute(input: BuyBookUseCaseInput): Promise<Book> {
     const book = await this.repository.findById(input.bookId);
 
     if (!book) {
@@ -25,14 +28,35 @@ export class BuyBookUseCase {
     }
 
     if (book.ownerId === input.buyerId) {
-      throw new Error(
-        "You cannot buy your own book",
-      );
+      throw new Error("You cannot buy your own book");
     }
 
-    return this.repository.buy({
+    const seller = await this.userRepository.findById(book.ownerId);
+
+    if (!seller) {
+      throw new Error("Seller not found");
+    }
+
+    const buyer = await this.userRepository.findById(input.buyerId);
+
+    if (!buyer) {
+      throw new Error("Buyer not found");
+    }
+
+    const purchasedBook = await this.repository.buy({
       id: input.bookId,
       soldAt: new Date(),
     });
+
+    await this.eventBus.publish(
+      new BookSoldEvent({
+        bookId: purchasedBook.id,
+        title: purchasedBook.title,
+        sellerEmail: seller.email,
+        buyerEmail: buyer.email,
+      }),
+    );
+
+    return purchasedBook;
   }
 }

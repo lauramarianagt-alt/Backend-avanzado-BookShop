@@ -46,6 +46,8 @@ export interface BookRepository {
 
   findByOwnerId(ownerId: number): Promise<Book[]>;
 
+  findPublishedOlderThan(date: Date): Promise<Book[]>;
+
   update(
     id: number,
     input: UpdateBookInput,

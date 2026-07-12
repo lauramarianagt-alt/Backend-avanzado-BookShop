@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 
-import { PrismaBookRepository } from "../../../infraestructure/database/PrismaBookRepository";
+import { PrismaBookRepository } from "../../../infrastructure/database/PrismaBookRepository";
 import { FindBooksUseCase } from "../../../domain/book/use-cases/FindBooksUseCase";
 
 export class FindBooksController {

@@ -1,6 +1,6 @@
 import { Request, Response } from "express";
 
-import { PrismaUserRepository } from "../../../infraestructure/database/PrismaUserRepository";
+import { PrismaUserRepository } from "../../../infrastructure/database/PrismaUserRepository";
 import { LoginUserUseCase } from "../../../domain/user/use-cases/LoginUserUseCase";
 
 export class LoginUserController {

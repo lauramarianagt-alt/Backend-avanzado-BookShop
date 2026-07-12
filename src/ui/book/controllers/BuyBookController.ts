@@ -1,8 +1,9 @@
 import { Request, Response } from "express";
 
-import { PrismaBookRepository } from "../../../infraestructure/database/PrismaBookRepository";
 import { BuyBookUseCase } from "../../../domain/book/use-cases/BuyBookUseCase";
-
+import { PrismaBookRepository } from "../../../infrastructure/database/PrismaBookRepository";
+import  { PrismaUserRepository } from "../../../infrastructure/database/PrismaUserRepository";
+import { eventBus } from "../../../infrastructure/shared/Container";
 
 export class BuyBookController {
   async handle(req: Request, res: Response): Promise<Response> {
@@ -21,8 +22,14 @@ export class BuyBookController {
         });
       }
 
-      const repository = new PrismaBookRepository();
-      const useCase = new BuyBookUseCase(repository);
+      const bookRepository = new PrismaBookRepository();
+      const userRepository = new PrismaUserRepository();
+
+      const useCase = new BuyBookUseCase(
+        bookRepository,
+        userRepository,
+        eventBus,
+      );
 
       const book = await useCase.execute({
         bookId,

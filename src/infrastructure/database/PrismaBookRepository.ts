@@ -126,6 +126,23 @@ export class PrismaBookRepository implements BookRepository {
     return book ? this.toDomain(book) : null;
   }
 
+  async findPublishedOlderThan(date: Date): Promise<Book[]> {
+  const books = await prisma.book.findMany({
+    where: {
+      status: "PUBLISHED",
+      createdAt: {
+        lt: date,
+      },
+    },
+    orderBy: {
+      createdAt: "asc",
+    },
+  });
+
+  return books.map((book) => this.toDomain(book));
+
+}
+
   async update(
     id: number,
     input: UpdateBookInput,
