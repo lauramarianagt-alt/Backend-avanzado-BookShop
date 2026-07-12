@@ -9,4 +9,5 @@ export interface CreateUserInput {
 export interface UserRepository {
   create(input: CreateUserInput): Promise<User>;
   findByEmail(email: string): Promise<User | null>;
+  findById(id: number): Promise<User | null>;
 }
